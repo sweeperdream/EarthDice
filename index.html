@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081e30">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="掷出骰子，随机降落地球，试图找到人类。一款关于概率、空间分布，以及人类在统计学上令人失望的存在感的地理模拟游戏。 Roll the dice. Land somewhere on Earth. Try to find humanity. A geographical simulation game about probability, spatial distribution, and the statistically disappointing presence of humans.">
+  <title>地球掷骰 · 人类到底在哪里？</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/game.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="rainbowHair" gradientUnits="userSpaceOnUse" x1="20" y1="32" x2="80" y2="32">
+      <stop stop-color="#f36582"/><stop offset=".2" stop-color="#ff9c42"/>
+      <stop offset=".39" stop-color="#ffdb56"/><stop offset=".57" stop-color="#5ed899"/>
+      <stop offset=".76" stop-color="#42bfee"/><stop offset="1" stop-color="#b382eb"/>
+    </linearGradient>
+  </defs>
+</svg>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="shell">
+<header class="bar">
+  <div class="brand">
+    <svg viewBox="0 0 58 58" width="50" height="50" aria-hidden="true">
+      <g transform="rotate(-13 29 29)" stroke="#FF9C63" stroke-width="2.4" stroke-linejoin="round">
+        <path fill="#FFB06B" d="M29 4 50 16 29 28 8 16Z"/>
+        <path fill="#FF8B4B" d="M8 16 29 28V53L8 41Z"/>
+        <path fill="#E96A36" d="M29 28 50 16V41L29 53Z"/>
+      </g>
+      <g transform="rotate(-13 29 29)" fill="#10283B">
+        <ellipse cx="29" cy="16" rx="4.8" ry="2.8"/>
+        <g transform="skewY(30) translate(0,-5)"><circle cx="14" cy="24" r="2.65"/><circle cx="23" cy="34" r="2.65"/></g>
+        <g transform="skewY(-30)"><circle cx="34.7" cy="50" r="2.6"/><circle cx="39.5" cy="57" r="2.6"/><circle cx="44.5" cy="64" r="2.6"/></g>
+      </g>
+    </svg>
+    <div>地球掷骰<small>EARTH DICE</small></div>
+  </div>
+  <nav class="mainNav" aria-label="游戏工具">
+    <button id="gallery" title="形态与吐槽图鉴"><i data-i="book"></i><span>图鉴</span><b id="newBadge" hidden></b></button>
+    <button id="log" title="落点记录"><i data-i="history"></i><span>记录</span></button>
+    <button id="help" title="玩法说明"><i data-i="help"></i><span class="wideNav">玩法</span><span class="shortNav">玩法</span></button>
+    <button id="methods" title="落点是怎么算的？"><i data-i="gridGlobe"></i><span class="wideNav">落点原理</span><span class="shortNav">原理</span></button>
+    <button id="about" title="关于本游戏"><i data-i="info"></i><span>关于</span></button>
+  </nav>
+  <div class="settings">
+    <button id="language" class="language" aria-label="Switch to English"><span lang="zh-CN">中文</span><i aria-hidden="true">/</i><span lang="en">English</span></button>
+    <button id="sound" class="circle" aria-label="关闭音效" aria-pressed="true"><i data-i="volume"></i></button>
+  </div>
+</header>
+<main>
+  <section class="space" aria-label="落点地球仪">
+    <div class="planet">
+      <svg class="orbit back" viewBox="0 0 800 640" aria-hidden="true">
+        <g transform="rotate(-25 400 320)">
+        <ellipse cx="400" cy="320" rx="388" ry="121" fill="none" stroke="#b3e6e1" stroke-opacity=".4" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <circle cx="12" cy="320" r="5" fill="#ff9960"/>
+        <circle cx="788" cy="320" r="3.5" fill="#fae5ba"/>
+        </g>
+      </svg>
+      <canvas id="globe" tabindex="0" role="img" aria-label="可拖动旋转的地球，方向键旋转，滚轮缩放"></canvas>
+      <svg class="orbit front" viewBox="0 0 800 640" aria-hidden="true">
+        <g transform="rotate(-25 400 320)">
+          <path d="M12 320A388 121 0 1 0 788 320" fill="none" stroke="#f5eed5" stroke-opacity=".69" stroke-width="1.25" stroke-dasharray="4 6"/>
+          <circle cx="578" cy="427.5" r="6" fill="#fc9256" stroke="#ffddb0" stroke-width="2"/>
+        </g>
+      </svg>
+      <div id="pointer" hidden><div></div><svg viewBox="0 0 48 64"><path d="M24 61C17 50 4 37 4 24a20 20 0 1 1 40 0c0 13-13 26-20 37Z" fill="currentColor" stroke="#fff8df" stroke-width="3"/><circle cx="24" cy="24" r="7.5" fill="#fff8df"/></svg></div>
+      <svg class="sat" viewBox="0 0 147 106" aria-hidden="true">
+        <g stroke="#112f40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-30 72 52)">
+          <path d="M14 50H133V58H14Z" fill="#efc085"/>
+          <g fill="#477f9c" stroke="#b3d5d7" stroke-width="2"><rect x="3" y="34" width="44" height="39" rx="2"/><rect x="100" y="34" width="44" height="39" rx="2"/>
+          <path d="M17 34V73M32 34V73M3 47H47M3 60H47M114 34V73M129 34V73M100 47H144M100 60H144" stroke-width="1.6"/></g>
+          <path d="M73 27V7M66 19L73 27L81 19" fill="none" stroke="#ffe6bb"/><path d="M54 15Q73 47 92 15Z" fill="#ffd38e"/><circle cx="73" cy="7" r="4" fill="#ff8a4a"/>
+          <rect x="55" y="29" width="37" height="46" rx="8" fill="#eb9452"/><rect x="61" y="32" width="23" height="39" rx="4" fill="#fef3cc" stroke-width="2"/>
+          <path d="M65 75 60 86H87L82 75" fill="#a2cbd0"/><circle cx="73" cy="45" r="6" fill="#42899b"/><path d="M66 61H79"/>
+        </g>
+        <path d="M26 16h14M33 9v14M109 80h11M114.5 74v12" stroke="#ffe8ae" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="viewbar">
+      <button id="minus" aria-label="缩小地球" title="缩小"><i data-i="minus"></i></button>
+      <button id="center" aria-label="回到落点并复位缩放" title="回到落点"><i data-i="target"></i></button>
+      <button id="plus" aria-label="放大地球" title="放大"><i data-i="plus"></i></button>
+      <span>拖动旋转</span>
+    </div>
+  </section>
+  <section class="ticket" aria-label="投掷控制台">
+    <template id="welcome">
+      <div class="welcomeRow">
+        <div>
+          <h1>人类到底<br>在哪里<em>？</em></h1>
+          <p class="brief">掷出 <span class="diceCount"></span> 颗骰子，随机降落地球。<br>落进<b>人口密集区</b>就赢了！</p>
+        </div>
+        <img class="spacefriend" src="src/cloud.png" alt="戴耳机读代码的云朵" draggable="false">
+      </div>
+    </template>
+    <div id="report" aria-live="polite" aria-atomic="true"></div>
+    <div class="tear">
+      <button id="freefall" aria-haspopup="dialog"><b></b><span></span><i aria-hidden="true">›</i></button>
+    </div>
+    <div class="modes" role="group" aria-label="投掷模式">
+      <button data-mode="fair" aria-pressed="true"><i data-i="world"></i>公平地球</button>
+      <button data-mode="polar" aria-pressed="false"><i data-i="snow"></i>极地传送门</button>
+    </div>
+    <div id="dice"></div>
+    <section id="review" hidden aria-label="连掷回顾">
+      <div class="reviewHead"><b id="reviewGroup"></b><span id="reviewIndex"></span></div>
+      <progress id="reviewProgress" aria-label="回顾进度"></progress>
+      <div class="reviewNav">
+        <button id="prevSlide">‹ 上一张</button>
+        <button id="autoSlide" aria-pressed="false"><span aria-hidden="true">▶</span>播放</button>
+        <button id="nextSlide">下一张 ›</button>
+      </div>
+      <div class="reviewOptions">
+        <button id="backToBatch">‹ 返回本批结果</button>
+        <label>间隔 <select id="slideDelay" aria-label="播放间隔">
+          <option value="2">2 秒</option><option value="3" selected>3 秒</option>
+          <option value="5">5 秒</option><option value="8">8 秒</option>
+        </select></label>
+      </div>
+    </section>
+    <button class="roll" id="roll"><i data-i="dice"></i><span>掷骰子</span><kbd>空格</kbd></button>
+    <div class="tools">
+      <button id="manual"><i data-i="edit"></i>手动输入</button>
+      <span></span><button id="multi"><i data-i="double"></i>连续投掷</button>
+    </div>
+  </section>
+</main>
+<footer class="stats" aria-label="当前模式统计">
+  <div><i data-i="dice"></i><span>投掷次数</span><b id="total">0</b></div>
+  <div><i data-i="waves"></i><span>水域</span><b id="water">0</b></div>
+  <div><i data-i="hill"></i><span>陆地</span><b id="land">0</b></div>
+  <div><i data-i="snow"></i><span>极地冰区</span><b id="ice">0</b></div>
+  <div title="人口密集区命中次数，已计入陆地"><i data-i="people"></i><span>命中人类</span><b id="hit">0</b></div>
+</footer>
+<div class="diceRights"><span>本游戏的最终解释权归骰子所有。</span> <span>如对投掷结果存在异议，请直接与骰子协商。</span></div>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="modalhead"><h2 id="dialogTitle"></h2><button id="close" title="关闭" aria-label="关闭"><i data-i="close"></i></button></div>
+  <div id="body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="confetti" aria-hidden="true"></div>
+<noscript>请启用浏览器 JavaScript 以运行离线游戏。 Enable JavaScript to play offline.</noscript>
+<script src="src/atlas.js"></script>
+<script src="src/fieldbook.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/portraits.js"></script>
+<script src="src/drawings.js"></script>
+<script src="src/globe.js"></script>
+<script src="src/collection.js"></script>
+<script src="src/placenames.js"></script>
+<script src="src/english.js"></script>
+<script src="src/language.js"></script>
+<script src="src/licenses.js"></script>
+<script src="src/about.js"></script>
+<script src="src/explore.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

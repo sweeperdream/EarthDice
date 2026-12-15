@@ -1,0 +1,133 @@
+地球掷骰   /   Earth Dice   /   1.0.0
+
+中文　/　游玩说明
+地球掷骰——一款基于骰子的地理模拟游戏。
+
+掷出骰子，随机降落地球，试图找到人类。
+一款关于概率、空间分布，以及人类在统计学上令人失望的存在感的地理模拟游戏。
+
+本版本开发完成日期　2026年12月14日
+此后发生的事情，骰子并不知情。
+
+游戏本身免费，不含广告或付费项目，也没有联网对战。
+开发日期只说明本版本何时完成。聚落数据来自 2020 年，地名和行政区划可能滞后。
+
+【开始游戏】
+下载游戏本体后，解压全部文件，双击「地球掷骰.html」，用新版 Edge、Chrome、Firefox 或 Safari 打开。
+如果下载的是源码包，请完整解压，保留 src 文件夹，打开与它同级的 index.html。
+两种下载方式都支持离线游玩，无需安装或登录。手机浏览器需支持执行本地 HTML 文件中的脚本。
+本地游戏不会主动联网。打开「关于」或切换语言也不会访问 GitHub。
+要在新标签页打开项目页面，请点「关于」里制作人署名旁的「GitHub 仓库」。
+GitHub 仓库（需联网）　https://github.com/sweeperdream/EarthDice
+首次打开会自动显示玩法。以后可点「玩法」重看。宽屏的导航在顶部，窄屏在底部。
+在玩法卡或主界面右上角点「中文 / English」切换语言。图鉴、记录和头像共用，吐槽可能有不同的笑点。
+掷骰和落点音效默认开启。点右上角的喇叭可静音或恢复，允许本地存储时，浏览器会记住你的选择。
+
+【掷骰与落点】
+点「掷骰子」或按空格键。落在人口密集区就获胜，之后仍可继续收集 36 种形态和 241 条吐槽，其中藏有 14 条彩蛋。
+「公平地球」用十二颗骰子，按面积等分球面。2,176,782,336 组有序骰点对应同样多的不同落点。
+「极地传送门」用五颗骰子，更容易落在高纬地区。7,776 组有序骰点对应 2,592 个不同落点。
+小票虚线上的数字是当前模式的不同落点数。点这个数字或「落点原理」（窄屏显示「原理」），可查看计算示例和遍历全部骰点所需的时间。
+想用自己的骰点玩，请在主界面点「手动输入」。提交后会计入投掷记录。例如，选「公平地球」，输入 151165 442343。
+在「关于」里打开「游戏的来历」，可以翻看从两次早期试玩中选出的三张小票。
+小票上标的是作者当时的试玩轮次。选对模式，掷出相同骰点，就能在任何一轮触发对应的彩蛋。
+
+【地理与显示精度】
+《地球掷骰》以现实地球为原型进行二次创作。海陆轮廓参考公开数据，地形明暗、云层和动物出没经过游戏化处理。落点只表示大致位置，请勿据此导航、认定界线或安排实地考察。
+落点优先显示自然地名。名称或范围难以确认时，改用较大的区域名、地表类型或水域类型。海名图层没有覆盖的海域显示「海域未详」。游戏不定位到城市。
+数据来源包括 Natural Earth 和欧盟委员会联合研究中心（JRC）发布的 GHS-SMOD R2023A。来源与许可详见 DATA.md。
+
+【图鉴与连续投掷】
+点小票上的形态或句子看详情。「图鉴」按形态和吐槽分册，可查剪影和金色彩蛋线索。
+「普通人类」只占一张图鉴卡。图鉴会记住你遇见的第一张随机面孔。
+相同骰点也可能遇见不同的人，外貌与落点无关。
+「连续投掷」按收集到的动物种数分阶段解锁。收集 10 种后可选「直到找到人类」，首次命中就停，最多掷 1,000 次。收集 15 种解锁「掷 100 次」，25 种解锁「掷 1,000 次」。
+集齐全部 35 种动物，可在图鉴查看「全员到齐」纪念章。两种玩法共用收集进度。同一种动物只算一次，人类单独统计。
+手动输入遇到的动物也算。重置某个模式后，连掷选项和纪念章会按剩余动物种数重新计算。
+连掷结束后，点动物、吐槽、彩蛋或人类头像可以回看对应的那一轮。人类头像在结果页末尾默认展开。
+点详情中的「在地球上看」，可以在同类卡片间翻页或播放，点「返回本批结果」可回到原处。
+打开「本批记录」，有多条记录时点「从头播放」，可按投掷顺序回看。播放间隔默认 3 秒，可选 2、3、5 或 8 秒。
+每种模式各保留最近一批连掷，点「连续投掷」底部的「上次连掷结果」可重看。单掷和手动输入不会覆盖它。
+两种玩法共用连续未命中次数。每次随机掷骰未遇见人类时加一，遇见人类时归零。切换玩法、手动输入和回看不影响计数。重置某个模式时，只扣除该模式在当前连续记录中的未命中次数。
+
+【记录与隐私】
+在「记录」中查看骰点，点任一条记录可以回到落点。每种模式各保留最近 30,000 条。
+达到上限后，「记录」旁会显示「已满」，不会打断投掷。此后每多掷一次，就会替换该模式最早的一条记录。累计统计和图鉴收录不受影响。
+
+游戏本身不收集个人信息，不读取你的实际位置，不接入用户行为分析服务。落点坐标来自骰子。
+记录、图鉴、语言和音效设置保存在当前浏览器中，游戏不会将这些数据上传到服务器。请用同一浏览器从原位置打开游戏。换设备、换浏览器、移动文件、清除浏览器数据或限制存储，都可能使进度无法读取。
+如果打开外部链接或使用在线版，相关网站可能根据其隐私政策处理访问日志和运行数据。
+如果提示存档无法读取，游戏会保留原件。本页临时进度会在关闭或刷新页面后消失。
+
+【作品与许可】
+在「关于」里可以查看本版本开发完成日期、游戏的来历、作品说明与使用须知、隐私与本地存储、制作名单、数据来源、工具及许可原文。
+程序代码采用 MIT，美术与中英文文案采用 CC BY 4.0，限作者有权许可的部分。
+分享或改编时请保留相应署名和许可说明。分享美术与文案时，请附上许可链接并注明改动。第三方资料沿用各自的许可与署名要求。详见 NOTICE.md 和 DATA.md。
+
+
+English　/　How to play
+Earth Dice — A Dice-Based Geographical Simulation Game
+
+Roll the dice. Land somewhere on Earth. Try to find humanity.
+A geographical simulation game about probability, spatial distribution, and the statistically disappointing presence of humans.
+
+Development completed on 14 December 2026.
+The dice have not been informed of subsequent events.
+
+Earth Dice is free, with no in-game ads, purchases or online matches.
+The completion date applies to this version of the game. Settlement data are from 2020. Place names and administrative divisions may have changed.
+
+Getting started
+If you downloaded the game ZIP, extract the entire archive and double-click 地球掷骰.html to open it in a recent version of Edge, Chrome, Firefox or Safari.
+If you downloaded the source ZIP, extract the entire archive, keep the src folder and open index.html next to it.
+Both downloads work offline without installation or sign-in. On a phone, your browser must support running scripts in local HTML files.
+The local game makes no automatic network requests. Opening “About” or switching languages will not contact GitHub.
+To open the project in a new tab, select “GitHub repository” next to the producer’s name in “About”.
+GitHub repository (internet required)   https://github.com/sweeperdream/EarthDice
+“How to play” opens automatically on your first visit. To open it again, select “How to play” (“Rules” on narrow screens). Navigation is at the top on wide screens and at the bottom on narrow ones.
+Use “中文 / English” in the upper right of the instructions or the main screen to switch languages. Your guidebook, history and portraits carry over. The punchlines may change.
+Roll and landing sounds are on by default. Use the speaker in the upper right to mute or unmute them. Your browser remembers your choice if local storage is available.
+
+Rolling and landing
+Select “Roll dice” or press Space. Land in a densely populated area to win. You can keep playing to collect 36 characters and 241 quips, including 14 secrets.
+Fair Earth uses 12 dice and divides the globe into equal areas. Each of the 2,176,782,336 possible sequences of dice values has a distinct landing point.
+Polar Portal uses 5 dice and favors high latitudes. The 7,776 possible sequences of dice values yield 2,592 distinct landing points.
+The number on the dotted line of your ticket shows how many distinct landing points the current mode allows. Select the number or open “How it works” (“Method” on narrow screens) for a worked example and an estimate of how long it would take to try every possible roll.
+Select “Manual entry” on the main screen to enter your own dice values. Each submission counts as a roll in your history. For example, try 151165 442343 in Fair Earth.
+In “About”, open “The story of Earth Dice” to see three tickets selected from two early playtests.
+The roll numbers on those tickets are the ones the author recorded during playtesting. Match the mode and dice to unlock the corresponding secret on any roll.
+
+Geography and precision
+Earth Dice reimagines the real Earth for play. Coastlines are based on public data. Relief, clouds and animal encounters are stylized. Locations are approximate. Do not use them for navigation, boundary decisions or planning fieldwork.
+The game favors the names of physical features. If a name or its extent is uncertain, the game shows a broader region or a type of terrain or water body. Where the marine name layer has a gap, the ticket reads “Sea name unknown”. The game does not pinpoint cities.
+Sources include Natural Earth and the European Commission’s Joint Research Centre (JRC), which produced GHS-SMOD R2023A. See DATA.md for sources and licenses.
+
+Guidebook and batch rolls
+Select a character or quip on a ticket for details. The Guidebook has separate sections for characters and quips, with silhouettes and clues to gold secrets.
+“Ordinary Human” has a single guidebook entry. It keeps the first randomly generated face you encounter.
+The same dice values can produce different faces. Appearance is independent of where you land.
+Batch rolls unlock in stages. Collect 10 different animals to unlock “Until you find a human”, which stops at the first hit or after 1,000 rolls. Collect 15 to unlock “Roll 100 times” and 25 to unlock “Roll 1,000 times”.
+Collect all 35 animals to see the “Everyone’s Here” medal in the Guidebook. Both modes count toward the same collection. Each animal counts once. Humans are counted separately.
+Animals found through Manual entry count too. Resetting a mode updates your batch options and medal based on the animals that remain in your collection.
+After a batch, select an animal, quip, secret or human portrait to revisit its roll. Human portraits appear at the end of the results and are expanded by default.
+In the details, choose “View on globe” to browse or play through cards in that category. Select “Back to results” to return to where you left off.
+Open “All rolls”. If the batch has more than one roll, choose “Play from start” to replay them in order. The default interval is 3 seconds. You can choose 2, 3, 5 or 8 seconds.
+Each mode keeps its most recent batch. Select “Last batch results” at the bottom of “Batch rolls” to revisit it. Single rolls and manual entries leave it intact.
+Both modes share a single count of consecutive misses. Every random roll without a human adds one to the streak. Finding a human on a random roll resets the streak to zero. Switching modes, manual entries and replays leave it unchanged. Resetting a mode removes only that mode’s contribution to the current streak.
+
+History and privacy
+Open History to check the dice or revisit a landing. Each mode keeps its latest 30,000 rolls.
+The History button shows “Full” at the limit without interrupting play. Each new roll then replaces the oldest entry in that mode. Your totals and guidebook stay intact.
+
+Earth Dice itself does not collect personal information, request your location or use analytics. Dice determine your landing coordinates.
+Your browser stores your rolls, guidebook, language and sound settings. The game does not upload them. To keep playing from where you left off, use the same browser and file location. Switching devices or browsers, moving files, clearing browser data or blocking storage can make your progress unavailable.
+If you follow an external link or play online, the site you visit may process access logs and operational data under its own privacy policy.
+If the game cannot read your save, it keeps the original intact. Any new progress in that session is temporary and will be lost when you close or reload the page.
+
+Credits and licenses
+Open “About” for the completion date, the story of the game, usage notes and limitations, privacy and local storage, credits, data sources, tools and full license texts.
+Code is under MIT. Art and writing in both languages are under CC BY 4.0 to the extent of the author’s rights.
+When sharing or adapting the game, keep the applicable credits and license notices. When sharing art or writing, include the license link and indicate any changes. Third-party materials retain their own license and attribution terms. See NOTICE.md and DATA.md for details.
+
+地理学小游戏 · 作品 01  /  Geography Games · No. 01
+© 2026 sweeperdream
