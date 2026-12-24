@@ -24,12 +24,12 @@ Earth Dice reimagines the real Earth for play. Coastlines, lakes and ice are bas
 
 Made with Natural Earth. [1∶1,000 万自然地理矢量数据 / 1:10m physical vectors](https://www.naturalearthdata.com/downloads/10m-physical-vectors/) · [1∶1,000 万人文地理矢量数据 / 1:10m cultural vectors](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) · [公有领域说明 / Public domain terms](https://www.naturalearthdata.com/about/terms-of-use/)
 
-- 陆地 5.1.1、湖泊 5.0.0、冰川 4.0.0、南极冰架 4.0.0。将多边形按格心栅格化，每度 48 格，赤道附近每格约 2.3 公里。
+- 陆地 5.1.1、湖泊 5.0.0、冰川 4.1.0、南极冰架 4.1.0。将多边形按格心栅格化，每度 48 格，赤道附近每格约 2.3 公里。
 - 海域名称 5.1.0、地理区域 5.0.0、国家及地区名称 5.1.1、[一级行政区](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) 5.1.1。以上显示层每度 48 格。[湖泊与水库](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/)及南极冰架名称使用每度 48 格的独立图层。
 - 每个湖泊多边形先保留岛屿形成的孔洞，再合并各片水面，避免湖湾与主体湖面重叠时被误判为陆地。
 - 地名层不参与海陆判断。湖泊算水域。南纬 60° 以南的陆地、南极冰架，以及北纬 60° 以北的冰川陆地区域单列为极地冰区。未模拟季节性海冰。近岸标签通过周围采样粗判，不会改变落点。
 
-- Land 5.1.1, lakes 5.0.0, glaciers 4.0.0 and Antarctic ice shelves 4.0.0. Polygons are rasterized by testing cell centers at 48 cells per degree, about 2.3 km per cell at the equator.
+- Land 5.1.1, lakes 5.0.0, glaciers 4.1.0 and Antarctic ice shelves 4.1.0. Polygons are rasterized by testing cell centers at 48 cells per degree, about 2.3 km per cell at the equator.
 - Marine names 5.1.0, geographic regions 5.0.0, country and region names 5.1.1, and first-level administrative divisions 5.1.1. These layers use 48 cells per degree. Lake and reservoir names and Antarctic ice shelf names use separate layers at the same resolution.
 - The game preserves holes for islands in each lake polygon before merging the water areas. This prevents overlapping parts of a bay and the main lake from being classified as land.
 - Name layers do not determine land or water. Lakes count as water. Land south of 60°S, Antarctic ice shelves and glacier-covered land north of 60°N form a separate polar ice category. The game does not model seasonal sea ice. Nearby samples give a rough indication of proximity to shore without moving the landing.
