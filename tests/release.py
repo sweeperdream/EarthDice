@@ -90,15 +90,13 @@ if __name__ == '__main__':
     # Check the text links and both rows of badges, including the exact image URLs.
     readme = files['README.md'].decode('utf8')
     lumio_cn = 'https://lumiogames.cn/g/earthdice'
-    lumio_en = 'https://lumio.games/g/earthdice'
     sites = 'https://earthdice.sweeperdream.chatgpt.site/'
     download = f'{repo}/releases/download/v{pack.VERSION}/EarthDice-{pack.VERSION}.zip'
     issues = f'{repo}/issues'
     destinations = [
         ('Lumio Games 中文站', lumio_cn),
-        ('Lumio Games International', lumio_en),
         ('ChatGPT Sites', sites),
-        ('下载游戏本体 / Download Game', download),
+        ('下载游戏本体 / Download for Offline Play', download),
         ('获取源代码 / Source Code', repo),
         ('提交 Issue', issues),
         ('open an issue', issues),
@@ -108,22 +106,22 @@ if __name__ == '__main__':
     expected_urls = [url for _, url in destinations]
     badges = [
         ('在线游玩', 'Lumio_Games-2563EB', 'gamepad', lumio_cn),
-        ('在线游玩', 'ChatGPT_Sites-087F68', '', sites),
         ('下载游戏本体', 'GitHub-C95414', 'github', download),
-        ('Play_Online', 'Lumio_Games-2563EB', 'gamepad', lumio_en),
         ('Play_Online', 'ChatGPT_Sites-087F68', '', sites),
-        ('Download_Game', 'GitHub-C95414', 'github', download),
+        ('Download_for_Offline_Play', 'GitHub-C95414', 'github', download),
     ]
-    for label, platform, logo, target in badges:
+    badge_rows = [line for line in readme.splitlines() if line.startswith('[![')]
+    assert len(badge_rows) == 2
+    for i, (label, platform, logo, target) in enumerate(badges):
         image = f'https://img.shields.io/badge/{quote(label)}-{platform}?style=for-the-badge'
         if logo:
             image += f'&logo={logo}&logoColor=white'
-        assert readme.count(f']({image})]({target})') == 1, target
+        assert badge_rows[i // 2].count(f']({image})]({target})') == 1, target
         expected_urls.extend((image, target))
     urls = re.findall(r"""https?://[^\s)"'<>]+""", readme, re.I)
     assert sorted(urls) == sorted(expected_urls), urls
     assert '待填链接' not in readme
-    print('PASS bilingual README badges and links for both Lumio sites, ChatGPT Sites, game ZIP, source and issues')
+    print('PASS bilingual README badges and links for Lumio CN (Chinese), ChatGPT Sites (English), game ZIP, source and issues')
     for name in ('NOTICE.md','README.md','游玩说明.txt'):
         content = files[name].decode('utf8')
         assert all(s in content for s in ('sweeperdream','MIT','CC BY 4.0')), name

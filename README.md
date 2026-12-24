@@ -2,7 +2,7 @@
 
 **地球掷骰——一款基于骰子的地理模拟游戏。**
 
-[![在线游玩 · Lumio Games 中文站](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%B8%B8%E7%8E%A9-Lumio_Games-2563EB?style=for-the-badge&logo=gamepad&logoColor=white)](https://lumiogames.cn/g/earthdice) [![在线游玩 · ChatGPT Sites](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%B8%B8%E7%8E%A9-ChatGPT_Sites-087F68?style=for-the-badge)](https://earthdice.sweeperdream.chatgpt.site/) [![下载游戏本体 · GitHub](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%B8%B8%E6%88%8F%E6%9C%AC%E4%BD%93-GitHub-C95414?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sweeperdream/EarthDice/releases/download/v1.0.0/EarthDice-1.0.0.zip)
+[![在线游玩 · Lumio Games 中文站](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%B8%B8%E7%8E%A9-Lumio_Games-2563EB?style=for-the-badge&logo=gamepad&logoColor=white)](https://lumiogames.cn/g/earthdice) [![下载游戏本体 · GitHub](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%B8%B8%E6%88%8F%E6%9C%AC%E4%BD%93-GitHub-C95414?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sweeperdream/EarthDice/releases/download/v1.0.0/EarthDice-1.0.0.zip)
 
 掷出骰子，随机降落地球，试图找到人类。
 
@@ -10,7 +10,7 @@
 
 **Earth Dice — A Dice-Based Geographical Simulation Game**
 
-[![Play Online · Lumio Games International](https://img.shields.io/badge/Play_Online-Lumio_Games-2563EB?style=for-the-badge&logo=gamepad&logoColor=white)](https://lumio.games/g/earthdice) [![Play Online · ChatGPT Sites](https://img.shields.io/badge/Play_Online-ChatGPT_Sites-087F68?style=for-the-badge)](https://earthdice.sweeperdream.chatgpt.site/) [![Download Game · GitHub](https://img.shields.io/badge/Download_Game-GitHub-C95414?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sweeperdream/EarthDice/releases/download/v1.0.0/EarthDice-1.0.0.zip)
+[![Play Online · ChatGPT Sites](https://img.shields.io/badge/Play_Online-ChatGPT_Sites-087F68?style=for-the-badge)](https://earthdice.sweeperdream.chatgpt.site/) [![Download for Offline Play · GitHub](https://img.shields.io/badge/Download_for_Offline_Play-GitHub-C95414?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sweeperdream/EarthDice/releases/download/v1.0.0/EarthDice-1.0.0.zip)
 
 Roll the dice. Land somewhere on Earth. Try to find humanity.
 
@@ -27,13 +27,11 @@ Earth Dice is free, with no in-game ads, purchases or online matches. The date a
 
 ### 🌍 在线游玩 / Play Online
 
-[Lumio Games 中文站](https://lumiogames.cn/g/earthdice) · [Lumio Games International](https://lumio.games/g/earthdice) · [ChatGPT Sites](https://earthdice.sweeperdream.chatgpt.site/)
+**[Lumio Games 中文站](https://lumiogames.cn/g/earthdice)**　无需安装，联网加载游戏和地图后即可开始寻找人类。落点在浏览器里计算。想接着上次的进度玩，请用同一浏览器打开同一站点。
 
-无需安装，联网加载游戏和地图后即可开始寻找人类。落点在浏览器里计算。想接着上次的进度玩，请用同一浏览器打开同一站点。
+**[ChatGPT Sites](https://earthdice.sweeperdream.chatgpt.site/)**  *No installation required. Connect to load the game and maps, then start looking for humanity. Your browser calculates the landings. To pick up where you left off, use the same browser and site.*
 
-*No installation required. Connect to load the game and maps, then start looking for humanity. Your browser calculates the landings. To pick up where you left off, use the same browser and site.*
-
-### 🎲 [下载游戏本体 / Download Game](https://github.com/sweeperdream/EarthDice/releases/download/v1.0.0/EarthDice-1.0.0.zip)
+### 🎲 [下载游戏本体 / Download for Offline Play](https://github.com/sweeperdream/EarthDice/releases/download/v1.0.0/EarthDice-1.0.0.zip)
 
 支持完全离线运行。即使互联网消失，您仍然可以落水。
 
